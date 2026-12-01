@@ -197,7 +197,7 @@ footer { background: var(--hero-bg); color: var(--hero-muted); padding: 56px 0 6
   .foot { grid-template-columns: 1fr; }
 }
 
-/* ── 타임마켓 카드: 실제 로고와 앱 화면 ── */
+/* ── 위드타임 카드: 실제 로고와 앱 화면 ── */
 .badge { text-decoration: none; }
 .tm-logo { display: inline-flex; background: #f4f1eb; border-radius: 14px; padding: 6px 10px; border: 1px solid var(--line); }
 .tm-logo img { display: block; height: 44px; width: auto; }
@@ -248,7 +248,7 @@ footer { background: var(--hero-bg); color: var(--hero-muted); padding: 56px 0 6
   .ceo-stats { grid-template-columns: 1fr 1fr; }
 }
 
-/* 타임마켓 카드: 다크 모드 앱 화면에 맞춘 어두운 배경 */
+/* 위드타임 카드: 다크 모드 앱 화면에 맞춘 어두운 배경 */
 .prod.tm { background: #141210; border-color: #2b2621; color: #f3ede6; }
 .prod.tm h3 { color: #f3ede6; }
 .prod.tm .tag { color: #b9ab9c; }
@@ -278,7 +278,7 @@ footer { background: var(--hero-bg); color: var(--hero-muted); padding: 56px 0 6
 .dlg-body .dlg-k { margin-top: 18px; font-size: 13px; font-weight: 800; color: var(--brand); letter-spacing: .02em; }
 @media (max-width: 640px) { .ai { padding: 0; } .ai-btn { padding: 16px; } .dlg-head { padding: 20px 20px 14px; gap: 14px; } .dlg-body { padding: 4px 20px 22px; } }
 
-/* 타임마켓 카드: 검정 대신 채도 낮은 짙은 그레이 (부담 줄이기) */
+/* 위드타임 카드: 검정 대신 채도 낮은 짙은 그레이 (부담 줄이기) */
 .prod.tm { background: #2f3033; border-color: #404145; color: #ecebe8; }
 .prod.tm h3 { color: #f1f0ed; }
 .prod.tm .tag { color: #b4b2ae; }

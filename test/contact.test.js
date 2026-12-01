@@ -27,7 +27,7 @@ test("빠진 항목이나 잘못된 값은 막는다", () => {
 
 test("알림 문구에 문의 종류와 연락처가 들어간다", () => {
   const text = formatContactAlert(validateContact({ ...good, org: "OO관세법인" }).data);
-  assert.match(text, /여강해인터뷰 출연 문의/);
+  assert.match(text, /여강해 TV 출연 문의/);
   assert.match(text, /소속: OO관세법인/);
   assert.match(text, /010-1234-5678/);
 });
@@ -92,11 +92,11 @@ test("홈페이지에 '소개팅' 표현이 없다", () => {
   }
 });
 
-test("타임마켓 로고와 앱 화면이 열리고, timemrkt.com으로 연결된다", async () => {
+test("위드타임 로고와 앱 화면이 열리고, withtime.kr로 연결된다", async () => {
   const fs = require("fs");
   const path = require("path");
   const html = fs.readFileSync(path.join(__dirname, "..", "public", "index.html"), "utf8");
-  assert.match(html, /https:\/\/timemrkt\.com/);
+  assert.match(html, /https:\/\/withtime\.kr/);
   await withServer({}, async (base) => {
     for (const f of ["logo.svg", "signup.webp", "home.webp", "list.webp"]) {
       const res = await fetch(`${base}/timemarket/${f}`);
@@ -146,7 +146,7 @@ test("링크 미리보기(오픈그래프) 이미지가 있고 열린다", async
   });
 });
 
-test("여강해인터뷰는 '사람과 삶에 대한 이야기'로 소개하고 직업 중심 문구는 쓰지 않는다", () => {
+test("여강해 TV는 '사람과 삶에 대한 이야기'로 소개하고 직업 중심 문구는 쓰지 않는다", () => {
   const fs = require("fs");
   const path = require("path");
   const html = fs.readFileSync(path.join(__dirname, "..", "public", "index.html"), "utf8");
