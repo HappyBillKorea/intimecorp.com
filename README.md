@@ -1,4 +1,4 @@
-# intimecorp.com — 인타임 주식회사 홈페이지
+# intimecorp.com — 인타임 홈페이지
 
 회사 소개(사업 3개: 위드타임, 여강해 TV, 바이브 코딩 클래스)와 협업 문의 양식이 있는 한 페이지 홈페이지입니다.
 
@@ -19,6 +19,5 @@ npm test
 - `TELEGRAM_BOT_TOKEN`, `TELEGRAM_CHAT_ID`: 문의 알림을 받을 텔레그램. 없으면 문의 양식이 "지금은 받을 수 없어요"로 안내합니다.
 - `SITE_URL` (선택): 기본 https://intimecorp.com
 
-## 법인 설립 후 할 일
-- `public/index.html` 바닥글의 주석(대표이사·사업자등록번호·통신판매업 신고번호·주소·이메일) 채우고 주석 풀기
-- `public/privacy.html` 7번 담당자 성명·연락처 채우기
+## 남은 일
+- 통신판매업 신고 후 `public/index.html` 바닥글 주석의 신고번호를 채우고 주석 풀기
