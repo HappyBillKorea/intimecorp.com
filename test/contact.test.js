@@ -161,7 +161,7 @@ test("IR 카드와 투자자 안내 창이 있고, 투자 문의·출시 알림 
   assert.match(html, /id="ir"/);
   assert.match(html, /id="irOpen"/);
   assert.match(html, /<dialog class="ai-dlg ir-dlg" id="irDlg"/);
-  for (const t of ["왜 지금", "왜 우리", "사업 3개", "2027년 1월 출시 예정"]) assert.ok(html.includes(t), t);
+  for (const t of ["왜 지금", "왜 우리", "사업 3개", "2026년 12월 출시 예정"]) assert.ok(html.includes(t), t);
   assert.match(html, /data-topic="ir"/);
   assert.match(html, /data-topic="waitlist"/);
   assert.match(html, /<option value="ir">/);
