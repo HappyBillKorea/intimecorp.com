@@ -98,7 +98,7 @@ test("위드타임 로고와 앱 화면이 열리고, withtime.kr로 연결된�
   const html = fs.readFileSync(path.join(__dirname, "..", "public", "index.html"), "utf8");
   assert.match(html, /https:\/\/withtime\.kr/);
   await withServer({}, async (base) => {
-    for (const f of ["logo.svg", "signup.webp", "home.webp", "list.webp"]) {
+    for (const f of ["withtime-logo.png", "signup.webp", "home.webp", "list.webp"]) {
       const res = await fetch(`${base}/timemarket/${f}`);
       assert.equal(res.status, 200, f);
       if (f.endsWith(".webp")) assert.equal(res.headers.get("content-type"), "image/webp");
