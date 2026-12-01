@@ -187,3 +187,11 @@ test("바닥글에 개인사업자 정보가 있고 '주식회사' 표기는 없
     assert.doesNotMatch(foot, /1982/, f);
   }
 });
+
+test("여강해 TV 유튜브 채널로 연결된다", () => {
+  const fs = require("fs");
+  const path = require("path");
+  const html = fs.readFileSync(path.join(__dirname, "..", "public", "index.html"), "utf8");
+  const yt = "https://www.youtube.com/@%EC%97%AC%EA%B0%95%ED%95%B4TV";
+  assert.ok(html.split(yt).length - 1 >= 3);
+});
