@@ -112,7 +112,8 @@ test("팀 소개: CEO 여강해와 AI 임원진 10명(이름 Claude)이 있다",
   const html = fs.readFileSync(path.join(__dirname, "..", "public", "index.html"), "utf8");
   assert.match(html, /id="team"/);
   assert.match(html, /<h3>여강해 <small>Bill<\/small><\/h3>/);
-  assert.doesNotMatch(html, /여동호/);
+  // 실명(여동호)은 바닥글 사업자 정보에만 나온다
+  assert.doesNotMatch(html.split("<footer>")[0], /여동호/);
   assert.equal((html.match(/class="ai"/g) || []).length, 10);
   for (const role of ["CTO", "CSO", "CMO", "CISO", "CPO", "CFO", "COO", "PD", "작가", "SNS"]) {
     assert.match(html, new RegExp(`<span class="ai-role">${role}</span><b>Claude</b>`));
@@ -172,4 +173,17 @@ test("IR 카드와 투자자 안내 창이 있고, 투자 문의·출시 알림 
   assert.equal(ir.ok, true);
   assert.match(formatContactAlert(ir.data), /투자\(IR\) 문의/);
   assert.equal(validateContact({ ...good, topic: "waitlist", message: "출시되면 알려 주세요." }).ok, true);
+});
+
+test("바닥글에 개인사업자 정보가 있고 '주식회사' 표기는 없다", () => {
+  const fs = require("fs");
+  const path = require("path");
+  for (const f of ["index.html", "privacy.html"]) {
+    const html = fs.readFileSync(path.join(__dirname, "..", "public", f), "utf8");
+    assert.doesNotMatch(html, /주식회사|설립 예정/, f);
+    const foot = html.split("<footer")[1];
+    assert.match(foot, /대표 여동호 · 사업자등록번호 183-20-02617/, f);
+    assert.match(foot, /서울특별시 송파구 오금로11길 55, 2층 213-193호/, f);
+    assert.doesNotMatch(foot, /1982/, f);
+  }
 });
