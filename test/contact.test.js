@@ -196,3 +196,20 @@ test("여강해 TV 유튜브 채널로 연결된다", () => {
   const yt = "https://www.youtube.com/@%EC%97%AC%EA%B0%95%ED%95%B4TV";
   assert.ok(html.split(yt).length - 1 >= 3);
 });
+
+test("브라우저 탭 아이콘: favicon.ico·svg·png가 모두 열리고 모든 페이지가 연결한다", async () => {
+  const fs = require("fs");
+  const path = require("path");
+  for (const page of ["index.html", "privacy.html", "404.html"]) {
+    const html = fs.readFileSync(path.join(__dirname, "..", "public", page), "utf8");
+    assert.match(html, /rel="icon" href="\/favicon\.ico\?v=\d+"/, page);
+    assert.match(html, /rel="icon" href="\/favicon\.svg\?v=\d+"/, page);
+  }
+  await withServer({}, async (base) => {
+    const ico = await fetch(`${base}/favicon.ico`);
+    assert.equal(ico.status, 200);
+    assert.equal(ico.headers.get("content-type"), "image/x-icon");
+    assert.equal((await fetch(`${base}/favicon-32.png`)).status, 200);
+    assert.equal((await fetch(`${base}/favicon.svg`)).status, 200);
+  });
+});
