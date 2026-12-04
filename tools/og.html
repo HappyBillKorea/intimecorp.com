@@ -9,8 +9,8 @@
   .g2 { width: 520px; height: 520px; background: #1fb6e6; bottom: -300px; left: -160px; opacity: .38; }
   .grid { position: absolute; inset: 0; background-image: linear-gradient(rgba(255,255,255,.07) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.07) 1px, transparent 1px); background-size: 60px 60px; -webkit-mask-image: radial-gradient(ellipse at 60% 35%, #000 15%, transparent 70%); }
   .in { position: relative; padding: 64px 76px; height: 100%; display: flex; flex-direction: column; }
-  .logo { display: flex; align-items: center; gap: 16px; font-weight: 800; font-size: 44px; letter-spacing: -0.045em; }
-  .logo img { width: 56px; height: 56px; }
+  .logo { display: flex; align-items: center; gap: 14px; font-weight: 800; font-size: 42px; letter-spacing: -0.045em; }
+  .logo .mark { height: 76px; width: auto; } .logo .wm { display: flex; flex-direction: column; line-height: 1; padding-top: 6px; } .logo .wm small { font-size: 22px; font-weight: 700; letter-spacing: 0.02em; color: #9b85ff; margin-top: 8px; }
   h1 { font-size: 78px; line-height: 1.14; font-weight: 800; letter-spacing: -0.05em; margin-top: 58px; }
   h1 span { background: linear-gradient(120deg, #9b85ff 0%, #5f8bff 50%, #39d0f2 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
   .row { margin-top: auto; display: flex; align-items: center; justify-content: space-between; }
@@ -21,7 +21,7 @@
 <body>
   <div class="g1"></div><div class="g2"></div><div class="grid"></div>
   <div class="in">
-    <div class="logo"><img src="../public/favicon.svg" alt="">intime</div>
+    <div class="logo"><svg class="mark" viewBox="0 0 182 550"><polygon points="0,0 0,202 182,101" fill="#9b85ff"/><rect y="245" width="154" height="305" rx="77" fill="#f5f6fb"/></svg><span class="wm"><b>intime</b><small>인타임</small></span></div>
     <h1>사람의 시간에<br><span>가치를 더합니다.</span></h1>
     <div class="row">
       <div class="chips"><span class="chip">⏱️ 위드타임</span><span class="chip">🎤 여강해 TV</span><span class="chip">💻 바이브 코딩 클래스</span></div>

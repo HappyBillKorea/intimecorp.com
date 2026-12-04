@@ -50,7 +50,14 @@ a { color: inherit; }
 .top.scrolled { background: color-mix(in srgb, var(--hero-bg) 94%, transparent); backdrop-filter: blur(14px); border-bottom-color: var(--hero-line); }
 .top .wrap { display: flex; align-items: center; justify-content: space-between; height: 68px; }
 .logo { display: flex; align-items: center; gap: 10px; text-decoration: none; font-weight: 800; font-size: 22px; letter-spacing: -0.04em; }
-.logo img { width: 32px; height: 32px; }
+/* 가로형 로고: 삼각형·인타임은 보라, i 막대·intime은 글자색(어두운 바탕에서는 흰색) */
+.logo { --logo-accent: #9b85ff; gap: 9px; }
+.logo .mark { height: 40px; width: auto; flex: none; }
+.logo .mark polygon { fill: var(--logo-accent); }
+.logo .mark rect { fill: currentColor; }
+.logo .wm { display: flex; flex-direction: column; line-height: 1; padding-top: 4px; }
+.logo .wm b { font-size: 23px; font-weight: 800; letter-spacing: -0.04em; }
+.logo .wm small { font-size: 12px; font-weight: 700; letter-spacing: 0.02em; color: var(--logo-accent); margin-top: 4px; }
 .nav { display: flex; align-items: center; gap: 28px; font-size: 15px; font-weight: 600; }
 .nav a { text-decoration: none; color: var(--hero-muted); }
 .nav a:hover { color: var(--hero-ink); }
@@ -162,7 +169,7 @@ textarea { min-height: 140px; resize: vertical; }
 /* ── 바닥글 ── */
 footer { background: var(--hero-bg); color: var(--hero-muted); padding: 56px 0 64px; font-size: 14px; }
 .foot { display: grid; grid-template-columns: 1fr auto; gap: 24px; align-items: end; }
-.foot .logo { color: var(--hero-ink); margin-bottom: 14px; }
+.foot .logo { color: var(--hero-ink); margin-bottom: 14px; width: fit-content; }
 .foot p { margin: 4px 0; }
 .foot strong { color: var(--hero-ink); }
 .foot .links { display: flex; gap: 18px; flex-wrap: wrap; }
