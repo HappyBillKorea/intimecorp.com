@@ -184,6 +184,7 @@ test("바닥글에 개인사업자 정보가 있고 '주식회사' 표기는 없
     const foot = html.split("<footer")[1];
     assert.match(foot, /대표 여동호 · 사업자등록번호 183-20-02617/, f);
     assert.match(foot, /서울특별시 송파구 오금로11길 55, 2층 213-193호/, f);
+    assert.match(foot, /통신판매업 신고 제2026-서울송파-3351호/, f);
     assert.doesNotMatch(foot, /1982/, f);
   }
 });

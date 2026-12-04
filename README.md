@@ -20,4 +20,4 @@ npm test
 - `SITE_URL` (선택): 기본 https://intimecorp.com
 
 ## 남은 일
-- 통신판매업 신고 후 `public/index.html` 바닥글 주석의 신고번호를 채우고 주석 풀기
+- 통신판매업 신고번호: 제2026-서울송파-3351호 (바닥글에 표시)
