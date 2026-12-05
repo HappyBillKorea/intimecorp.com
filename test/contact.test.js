@@ -222,3 +222,11 @@ test("위드타임 출시 시기는 모든 곳에서 2027년 1월로 맞춰져 �
   assert.ok(!/<time>2026\.12<\/time>(<b>)?위드타임 출시/.test(html), "로드맵에 옛 출시 시기가 남아 있음");
   for (const t of ["2027년 1월 정식 출시", "2027년 1월 출시 예정", "<b>2027.01</b><span>위드타임 출시 목표", "<time>2027.01</time><b>위드타임 출시"]) assert.ok(html.includes(t), t);
 });
+
+test("대표 소개에 강사 소개와 같은 에세이 링크가 있다", () => {
+  const fs = require("fs");
+  const path = require("path");
+  const html = fs.readFileSync(path.join(__dirname, "..", "public", "index.html"), "utf8");
+  const ceo = html.slice(html.indexOf('<article class="ceo">'), html.indexOf("</article>", html.indexOf('<article class="ceo">')));
+  assert.match(ceo, /class="ceo-essay"><a href="https:\/\/bookk\.co\.kr\/bookStore\/6ab0bdb7fa446468255d161b\?utm_source=intimecorp" target="_blank" rel="noopener">대표가 쓴 에세이 읽어 보기/);
+});
