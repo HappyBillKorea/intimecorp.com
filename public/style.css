@@ -229,6 +229,9 @@ footer { background: var(--hero-bg); color: var(--hero-muted); padding: 56px 0 6
 .ceo h3 small { font-size: 18px; color: var(--muted); font-weight: 600; margin-left: 6px; }
 .ceo-title { color: var(--brand); font-weight: 700; margin: 0 0 14px; }
 .ceo p { color: var(--ink-2); margin: 0 0 18px; }
+.ceo .ceo-essay { margin: -6px 0 18px; }
+.ceo-essay a { display: inline-flex; align-items: center; gap: 6px; font-size: 14px; font-weight: 700; color: var(--brand); background: var(--brand-soft); padding: 7px 14px; border-radius: 999px; text-decoration: none; }
+.ceo-essay a:hover { text-decoration: underline; text-underline-offset: 3px; }
 .ceo-stats { list-style: none; padding: 0; margin: 0 0 18px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
 .ceo-stats li { background: var(--bg-2); border: 1px solid var(--line); border-radius: 14px; padding: 12px 14px; }
 .ceo-stats b { display: block; font-size: 22px; letter-spacing: -0.03em; }
