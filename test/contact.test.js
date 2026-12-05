@@ -162,7 +162,7 @@ test("IR 카드와 투자자 안내 창이 있고, 투자 문의·출시 알림 
   assert.match(html, /id="ir"/);
   assert.match(html, /id="irOpen"/);
   assert.match(html, /<dialog class="ai-dlg ir-dlg" id="irDlg"/);
-  for (const t of ["왜 지금", "왜 우리", "사업 3개", "2026년 12월 출시 예정"]) assert.ok(html.includes(t), t);
+  for (const t of ["왜 지금", "왜 우리", "사업 3개", "2027년 1월 출시 예정"]) assert.ok(html.includes(t), t);
   assert.match(html, /data-topic="ir"/);
   assert.match(html, /data-topic="waitlist"/);
   assert.match(html, /<option value="ir">/);
@@ -212,4 +212,13 @@ test("브라우저 탭 아이콘: favicon.ico·svg·png가 모두 열리고 모�
     assert.equal((await fetch(`${base}/favicon-32.png`)).status, 200);
     assert.equal((await fetch(`${base}/favicon.svg`)).status, 200);
   });
+});
+
+test("위드타임 출시 시기는 모든 곳에서 2027년 1월로 맞춰져 있다", () => {
+  const fs = require("fs");
+  const path = require("path");
+  const html = fs.readFileSync(path.join(__dirname, "..", "public", "index.html"), "utf8");
+  assert.ok(!/2026[.년 ]*12[월]?[^<]{0,6}(정식 )?출시/.test(html), "옛 출시 시기(2026년 12월)가 남아 있음");
+  assert.ok(!/<time>2026\.12<\/time>(<b>)?위드타임 출시/.test(html), "로드맵에 옛 출시 시기가 남아 있음");
+  for (const t of ["2027년 1월 정식 출시", "2027년 1월 출시 예정", "<b>2027.01</b><span>위드타임 출시 목표", "<time>2027.01</time><b>위드타임 출시"]) assert.ok(html.includes(t), t);
 });
