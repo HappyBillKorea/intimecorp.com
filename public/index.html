@@ -426,6 +426,20 @@
     })
       .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { return { ok: r.ok, j: j }; }); })
       .then(function (res) {
+        // 메일 전달: 서버가 검사한 문의를 브라우저가 메일 전달 서비스(FormSubmit)로 보냅니다.
+        if (!res.ok || !res.j.relay) return res;
+        return fetch(res.j.relay.url, {
+          method: "POST",
+          headers: { "Content-Type": "application/json", "Accept": "application/json" },
+          body: JSON.stringify(res.j.relay.body)
+        })
+          .then(function (r) { return r.json().catch(function () { return {}; }); })
+          .then(function (j) {
+            if (String(j.success) === "true") return { ok: true, j: {} };
+            return { ok: false, j: { error: "문의를 전달하지 못했어요. 잠시 뒤에 다시 시도해 주세요." } };
+          });
+      })
+      .then(function (res) {
         if (res.ok) {
           form.reset();
           show("문의가 접수됐어요. 확인 후 적어 주신 연락처로 답을 드릴게요.", true);

@@ -5,7 +5,7 @@ const http = require("http");
 const fs = require("fs");
 const path = require("path");
 const { validateContact, formatContactAlert, createRateLimiter } = require("./lib/contact");
-const { sendMail, mailConfigured } = require("./lib/mail");
+const { sendMail, mailConfigured, browserRelay, relayRequest } = require("./lib/mail");
 
 // 문의 알림: support@intimecorp.com 메일로 보냅니다.
 const notifyAll = (text, data) => sendMail(text, data);
@@ -64,7 +64,11 @@ function readBody(req, limit = 20000) {
   });
 }
 
-function createServer({ notify = notifyAll, canNotify = anyNotifier, limiter = createRateLimiter() } = {}) {
+// relay: 서버가 직접 보내지 않고, 검사를 통과한 문의를 방문자 브라우저가 FormSubmit으로 보내게 합니다.
+// (FormSubmit은 서버에서 보내는 요청을 막아서(403) 브라우저에서 보내야 합니다.)
+function createServer({ notify, canNotify = anyNotifier, limiter = createRateLimiter(), relay } = {}) {
+  const useRelay = relay !== undefined ? relay : notify === undefined && browserRelay();
+  notify = notify || notifyAll;
   async function handleContact(req, res) {
     let body;
     try {
@@ -83,7 +87,9 @@ function createServer({ notify = notifyAll, canNotify = anyNotifier, limiter = c
       console.error("문의 알림 메일 설정이 없어 문의를 받을 수 없어요.");
       return sendJson(res, 503, { error: "지금은 문의를 받을 수 없어요. 잠시 뒤에 다시 시도해 주세요." });
     }
-    const sent = await notify(formatContactAlert(result.data), result.data);
+    const text = formatContactAlert(result.data);
+    if (useRelay) return sendJson(res, 200, { ok: true, relay: relayRequest(text, result.data) });
+    const sent = await notify(text, result.data);
     if (!sent) return sendJson(res, 502, { error: "문의를 전달하지 못했어요. 잠시 뒤에 다시 시도해 주세요." });
     return sendJson(res, 200, { ok: true });
   }

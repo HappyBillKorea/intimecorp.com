@@ -97,3 +97,42 @@ test("개인정보 처리방침에 메일 전달과 메일 전달 서비스가 �
   assert.match(html, /FormSubmit/);
   assert.doesNotMatch(html, /텔레그램/);
 });
+
+test("FormSubmit은 서버 요청을 막으므로(403), 서버는 검사 후 브라우저가 보낼 내용(relay)을 돌려준다", async () => {
+  delete process.env.RESEND_API_KEY;
+  const { createServer } = require("../server");
+  const server = createServer();
+  await new Promise((r) => server.listen(0, r));
+  const orig = global.fetch;
+  try {
+    const base = `http://127.0.0.1:${server.address().port}`;
+    const r = await orig(`${base}/api/contact`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ ...data, agree: true }),
+    });
+    assert.equal(r.status, 200);
+    const j = await r.json();
+    assert.equal(j.ok, true);
+    assert.equal(j.relay.url, "https://formsubmit.co/ajax/support%40intimecorp.com");
+    assert.match(j.relay.body["내용"], /출연하고 싶습니다/);
+    assert.equal(j.relay.body._replyto, "hong@example.com");
+
+    const bad = await orig(`${base}/api/contact`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ ...data, agree: false }),
+    });
+    assert.equal(bad.status, 400);
+  } finally {
+    server.close();
+  }
+});
+
+test("홈페이지 문의 양식은 relay를 받으면 브라우저에서 FormSubmit으로 보내고 성공 여부를 확인한다", () => {
+  const fs = require("fs");
+  const path = require("path");
+  const html = fs.readFileSync(path.join(__dirname, "..", "public", "index.html"), "utf8");
+  assert.match(html, /res\.j\.relay\.url/);
+  assert.match(html, /String\(j\.success\) === "true"/);
+});
