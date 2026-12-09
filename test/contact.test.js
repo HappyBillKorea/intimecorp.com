@@ -242,3 +242,11 @@ test("여강해 TV 카드에 유튜브 영상이 들어가고, 자동재생 없�
   assert.match(m[0], /allowfullscreen/);
   assert.match(css, /\.prod \.video \{[^}]*aspect-ratio: 16 \/ 9/);
 });
+
+test("여강해 TV 카드에는 '첫 편 준비 중' 배지와 1부·2부 표기가 없다", () => {
+  const fs = require("fs");
+  const path = require("path");
+  const html = fs.readFileSync(path.join(__dirname, "..", "public", "index.html"), "utf8");
+  assert.doesNotMatch(html, /첫 편 준비 중|1부:|2부:/);
+  assert.match(html, /<li>사람 이야기: 출연자의 생각과 매력<\/li>/);
+});
