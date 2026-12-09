@@ -164,6 +164,13 @@ function createServer({ notify, canNotify = anyNotifier, limiter = createRateLim
         const xml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n  <url><loc>${SITE_URL}/</loc></url>\n  <url><loc>${SITE_URL}/privacy</loc></url>\n</urlset>\n`;
         return send(res, 200, xml, TYPES[".xml"]);
       }
+      if (url.pathname === "/api/contact/mail-log" && req.method === "POST") {
+        let j = {};
+        try { j = JSON.parse(await readBody(req, 2000)); } catch {}
+        const clip = (v) => String(v ?? "").replace(/[\r\n]+/g, " ").slice(0, 300);
+        console.log(`메일 전달 결과(FormSubmit): status=${clip(j.status)} success=${clip(j.success)} message=${clip(j.message)}`);
+        return sendJson(res, 200, { ok: true });
+      }
       if (url.pathname === "/api/contact") {
         if (req.method !== "POST") return sendJson(res, 405, { error: "Method Not Allowed" });
         return await handleContact(req, res);

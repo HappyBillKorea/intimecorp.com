@@ -433,8 +433,10 @@
           headers: { "Content-Type": "application/json", "Accept": "application/json" },
           body: JSON.stringify(res.j.relay.body)
         })
-          .then(function (r) { return r.json().catch(function () { return {}; }); })
+          .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { j._status = r.status; return j; }); }, function (e) { return { _status: 0, message: String(e) }; })
           .then(function (j) {
+            // 메일 전달 결과를 서버 기록에 남깁니다(원인 확인용, 문의 내용은 보내지 않음)
+            fetch("/api/contact/mail-log", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ status: j._status, success: String(j.success), message: String(j.message || "").slice(0, 300) }) }).catch(function () {});
             if (String(j.success) === "true") return { ok: true, j: {} };
             return { ok: false, j: { error: "문의를 전달하지 못했어요. 잠시 뒤에 다시 시도해 주세요." } };
           });

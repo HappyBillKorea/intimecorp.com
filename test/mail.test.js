@@ -138,3 +138,24 @@ test("홈페이지 문의 양식은 relay를 받으면 브라우저에서 FormSu
   assert.match(html, /res\.j\.relay\.url/);
   assert.match(html, /String\(j\.success\) === "true"/);
 });
+
+test("브라우저가 보낸 메일 전달 결과를 서버 기록에 남긴다 (/api/contact/mail-log)", async () => {
+  const { createServer } = require("../server");
+  const server = createServer({ notify: async () => true });
+  await new Promise((r) => server.listen(0, r));
+  const logs = [];
+  const origLog = console.log;
+  console.log = (m) => logs.push(String(m));
+  try {
+    const r = await fetch(`http://127.0.0.1:${server.address().port}/api/contact/mail-log`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ status: 200, success: "false", message: "This form needs Activation.\nline" }),
+    });
+    assert.equal(r.status, 200);
+  } finally {
+    console.log = origLog;
+    server.close();
+  }
+  assert.ok(logs.some((l) => /status=200 success=false message=This form needs Activation\. line/.test(l)));
+});
