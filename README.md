@@ -16,7 +16,9 @@ npm test
 ```
 
 ## Railway 배포 때 넣을 값 (Variables)
-- `TELEGRAM_BOT_TOKEN`, `TELEGRAM_CHAT_ID`: 문의 알림을 받을 텔레그램. 없으면 문의 양식이 "지금은 받을 수 없어요"로 안내합니다.
+- `TELEGRAM_BOT_TOKEN`, `TELEGRAM_CHAT_ID`: 문의 알림을 받을 텔레그램.
+- `RESEND_API_KEY`: 문의 알림 메일을 보낼 Resend 키. 메일은 `support@intimecorp.com`으로 갑니다(바꾸려면 `CONTACT_MAIL_TO`). 보내는 주소는 기본 `noreply@intimecorp.com`이라 Resend에서 intimecorp.com 도메인 인증이 필요합니다(바꾸려면 `MAIL_FROM`).
+- 텔레그램과 메일 설정이 둘 다 없으면 문의 양식이 "지금은 받을 수 없어요"로 안내합니다. 둘 중 하나라도 전달되면 접수 성공입니다.
 - `SITE_URL` (선택): 기본 https://intimecorp.com
 
 ## 남은 일

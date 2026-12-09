@@ -6,6 +6,14 @@ const fs = require("fs");
 const path = require("path");
 const { validateContact, formatContactAlert, createRateLimiter } = require("./lib/contact");
 const { sendTelegram, telegramConfigured } = require("./lib/telegram");
+const { sendMail, mailConfigured } = require("./lib/mail");
+
+// 문의 알림: 텔레그램과 메일(support@intimecorp.com)로 함께 보냅니다. 하나라도 가면 접수 성공.
+async function notifyAll(text, data) {
+  const results = await Promise.all([sendTelegram(text), sendMail(text, data)]);
+  return results.some(Boolean);
+}
+const anyNotifier = () => telegramConfigured() || mailConfigured();
 
 const PORT = process.env.PORT || 3000;
 const PUBLIC_DIR = path.join(__dirname, "public");
@@ -60,7 +68,7 @@ function readBody(req, limit = 20000) {
   });
 }
 
-function createServer({ notify = sendTelegram, canNotify = telegramConfigured, limiter = createRateLimiter() } = {}) {
+function createServer({ notify = notifyAll, canNotify = anyNotifier, limiter = createRateLimiter() } = {}) {
   async function handleContact(req, res) {
     let body;
     try {
@@ -76,10 +84,10 @@ function createServer({ notify = sendTelegram, canNotify = telegramConfigured, l
       return sendJson(res, 429, { error: "잠시 뒤에 다시 보내 주세요. 짧은 시간에 문의가 너무 많이 왔어요." });
     }
     if (!canNotify()) {
-      console.error("문의 알림 설정(TELEGRAM_BOT_TOKEN, TELEGRAM_CHAT_ID)이 비어 있어 문의를 받을 수 없어요.");
+      console.error("문의 알림 설정(텔레그램 TELEGRAM_BOT_TOKEN·TELEGRAM_CHAT_ID 또는 메일 RESEND_API_KEY)이 비어 있어 문의를 받을 수 없어요.");
       return sendJson(res, 503, { error: "지금은 문의를 받을 수 없어요. 잠시 뒤에 다시 시도해 주세요." });
     }
-    const sent = await notify(formatContactAlert(result.data));
+    const sent = await notify(formatContactAlert(result.data), result.data);
     if (!sent) return sendJson(res, 502, { error: "문의를 전달하지 못했어요. 잠시 뒤에 다시 시도해 주세요." });
     return sendJson(res, 200, { ok: true });
   }
@@ -135,8 +143,9 @@ function createServer({ notify = sendTelegram, canNotify = telegramConfigured, l
 if (require.main === module) {
   createServer().listen(PORT, () => {
     console.log(`인타임 홈페이지 서버 시작: 포트 ${PORT}`);
-    if (!telegramConfigured()) console.warn("주의: 텔레그램 설정이 없어 협업 문의를 받을 수 없어요.");
+    if (!telegramConfigured()) console.warn("주의: 텔레그램 설정이 없어 텔레그램 문의 알림이 가지 않아요.");
+    if (!mailConfigured()) console.warn("주의: RESEND_API_KEY가 없어 문의 알림 메일이 가지 않아요.");
   });
 }
 
-module.exports = { createServer };
+module.exports = { createServer, notifyAll };
