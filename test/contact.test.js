@@ -250,3 +250,17 @@ test("여강해 TV 카드에는 '첫 편 준비 중' 배지와 1부·2부 표기
   assert.doesNotMatch(html, /첫 편 준비 중|1부:|2부:/);
   assert.match(html, /<li>사람 이야기: 출연자의 생각과 매력<\/li>/);
 });
+
+test("바이브 코딩 카드에 실제 수업 현장 사진이 들어간다", () => {
+  const fs = require("fs");
+  const path = require("path");
+  const html = fs.readFileSync(path.join(__dirname, "..", "public", "index.html"), "utf8");
+  const css = fs.readFileSync(path.join(__dirname, "..", "public", "style.css"), "utf8");
+  const start = html.indexOf("<h3>바이브 코딩 클래스</h3>");
+  const card = html.slice(start, html.indexOf("</article>", start));
+  assert.match(card, /<img src="\/class\/class-live\.webp" alt="[^"]*실제 수업 모습" width="1200" height="900" loading="lazy">/);
+  assert.match(card, /<figcaption>실제 수업 현장<\/figcaption>/);
+  assert.ok(fs.existsSync(path.join(__dirname, "..", "public", "class", "class-live.webp")), "사진 파일");
+  assert.match(css, /\.prod \.photo img \{[^}]*object-fit: cover/);
+  assert.match(html, /style\.css\?v=13/);
+});
