@@ -264,3 +264,11 @@ test("바이브 코딩 카드에 실제 수업 현장 사진이 들어간다", (
   assert.match(css, /\.prod \.photo img \{[^}]*object-fit: cover/);
   assert.match(html, /style\.css\?v=13/);
 });
+
+test("여강해 TV 카드: '조회수 보단 삶의 진수' 문장은 없고, 인생관·연애관·결혼관 묻고 답하기가 있다", () => {
+  const fs = require("fs");
+  const path = require("path");
+  const html = fs.readFileSync(path.join(__dirname, "..", "public", "index.html"), "utf8");
+  assert.doesNotMatch(html, /삶의 진수/);
+  assert.match(html, /<li>묻고 답하기: 인생관, 연애관, 결혼관 등<\/li>/);
+});
