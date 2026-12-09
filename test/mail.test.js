@@ -21,13 +21,41 @@ test("연락처가 전화번호면 reply_to를 넣지 않는다", () => {
   assert.equal(m.reply_to, undefined);
 });
 
-test("RESEND_API_KEY가 없으면 메일을 보내지 않는다", async () => {
+test("설정 없이도 FormSubmit으로 support@intimecorp.com에 메일을 보낸다", async () => {
   delete process.env.RESEND_API_KEY;
-  assert.equal(mailConfigured(), false);
-  assert.equal(await sendMail("x", data), false);
+  delete process.env.CONTACT_MAIL_TO;
+  assert.equal(mailConfigured(), true);
+  const orig = global.fetch;
+  let call;
+  global.fetch = async (url, opts) => { call = { url, opts }; return { ok: true, json: async () => ({ success: "true" }) }; };
+  try {
+    assert.equal(await sendMail(formatContactAlert(data), data), true);
+    assert.equal(call.url, "https://formsubmit.co/ajax/support%40intimecorp.com");
+    const body = JSON.parse(call.opts.body);
+    assert.match(body._subject, /새 문의: 여강해 TV 출연 문의/);
+    assert.equal(body._replyto, "hong@example.com");
+    assert.equal(body._captcha, "false");
+    assert.match(body["내용"], /출연하고 싶습니다/);
+    assert.equal(call.opts.headers.Referer, "https://intimecorp.com/");
+  } finally {
+    global.fetch = orig;
+  }
 });
 
-test("Resend API로 보낸다 (키는 Authorization 머리글로)", async () => {
+test("FormSubmit이 실패(예: 첫 확인 전)하면 접수 실패로 알린다", async () => {
+  const orig = global.fetch;
+  const origErr = console.error;
+  console.error = () => {};
+  global.fetch = async () => ({ ok: true, json: async () => ({ success: "false", message: "This form needs Activation." }) });
+  try {
+    assert.equal(await sendMail("x", data), false);
+  } finally {
+    global.fetch = orig;
+    console.error = origErr;
+  }
+});
+
+test("RESEND_API_KEY가 있으면 Resend API로 보낸다 (키는 Authorization 머리글로)", async () => {
   process.env.RESEND_API_KEY = "re_test";
   const orig = global.fetch;
   let call;
@@ -43,35 +71,29 @@ test("Resend API로 보낸다 (키는 Authorization 머리글로)", async () => 
   }
 });
 
-test("서버 기본 알림: 텔레그램이 실패해도 메일이 가면 접수 성공", async () => {
-  process.env.RESEND_API_KEY = "re_test";
-  process.env.TELEGRAM_BOT_TOKEN = "t";
-  process.env.TELEGRAM_CHAT_ID = "c";
+test("텔레그램 연동은 없고, 서버 기본 알림은 메일 한 통만 보낸다", async () => {
+  const fs = require("fs");
+  const path = require("path");
+  const root = path.join(__dirname, "..");
+  assert.equal(fs.existsSync(path.join(root, "lib", "telegram.js")), false);
+  assert.doesNotMatch(fs.readFileSync(path.join(root, "server.js"), "utf8"), /telegram/i);
   const orig = global.fetch;
   const urls = [];
-  global.fetch = async (url) => {
-    urls.push(String(url));
-    return String(url).includes("telegram") ? { ok: false, status: 500, json: async () => ({}) } : { ok: true, json: async () => ({}) };
-  };
-  const origErr = console.error;
-  console.error = () => {};
+  global.fetch = async (url) => { urls.push(String(url)); return { ok: true, json: async () => ({ success: "true" }) }; };
   try {
     const { notifyAll } = require("../server");
     assert.equal(await notifyAll(formatContactAlert(data), data), true);
-    assert.equal(urls.length, 2);
+    assert.deepEqual(urls, ["https://formsubmit.co/ajax/support%40intimecorp.com"]);
   } finally {
     global.fetch = orig;
-    console.error = origErr;
-    delete process.env.RESEND_API_KEY;
-    delete process.env.TELEGRAM_BOT_TOKEN;
-    delete process.env.TELEGRAM_CHAT_ID;
   }
 });
 
-test("개인정보 처리방침에 메일 전달과 메일 발송 서비스가 적혀 있다", () => {
+test("개인정보 처리방침에 메일 전달과 메일 전달 서비스가 적혀 있고, 텔레그램은 없다", () => {
   const fs = require("fs");
   const path = require("path");
   const html = fs.readFileSync(path.join(__dirname, "..", "public", "privacy.html"), "utf8");
   assert.match(html, /support@intimecorp\.com/);
-  assert.match(html, /Resend/);
+  assert.match(html, /FormSubmit/);
+  assert.doesNotMatch(html, /텔레그램/);
 });
