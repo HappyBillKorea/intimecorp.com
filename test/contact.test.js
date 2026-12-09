@@ -230,3 +230,15 @@ test("대표 소개에 강사 소개와 같은 에세이 링크가 있다", () =
   const ceo = html.slice(html.indexOf('<article class="ceo">'), html.indexOf("</article>", html.indexOf('<article class="ceo">')));
   assert.match(ceo, /class="ceo-essay"><a href="https:\/\/bookk\.co\.kr\/bookStore\/6ab0bdb7fa446468255d161b\?utm_source=intimecorp" target="_blank" rel="noopener">대표가 쓴 에세이 읽어 보기/);
 });
+
+test("여강해 TV 카드에 유튜브 영상이 들어가고, 자동재생 없이 눌러야 재생된다", () => {
+  const fs = require("fs");
+  const path = require("path");
+  const html = fs.readFileSync(path.join(__dirname, "..", "public", "index.html"), "utf8");
+  const css = fs.readFileSync(path.join(__dirname, "..", "public", "style.css"), "utf8");
+  const m = html.match(/<iframe src="https:\/\/www\.youtube\.com\/embed\/fK7UkBGtFyE[^"]*"[^>]*>/);
+  assert.ok(m, "영상 iframe");
+  assert.doesNotMatch(m[0], /autoplay=1|allow="[^"]*autoplay/);
+  assert.match(m[0], /allowfullscreen/);
+  assert.match(css, /\.prod \.video \{[^}]*aspect-ratio: 16 \/ 9/);
+});
