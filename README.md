@@ -17,6 +17,8 @@ npm test
 
 ## Railway 배포 때 넣을 값 (Variables)
 - 설정 없이도 문의가 support@intimecorp.com으로 메일로 갑니다(FormSubmit, 가입 없음). 처음 한 번만 그 메일함에 온 FormSubmit 확인 메일에서 "Activate Form"을 눌러야 합니다.
+- 문의는 먼저 서버 저장 공간(Railway 볼륨 `/data/inquiries.jsonl`)에 저장되고, 1년이 지나면 자동으로 지워집니다. 메일이 실패해도 문의는 사라지지 않습니다.
+- `ADMIN_PASSWORD`: 문의 보관함 https://intimecorp.com/admin 비밀번호 (아이디는 아무거나). 없으면 보관함이 열리지 않습니다.
 - `CONTACT_MAIL_TO` (선택): 받는 주소를 바꿀 때
 - `RESEND_API_KEY`, `MAIL_FROM` (선택): FormSubmit 대신 Resend로 보낼 때(도메인 인증 필요)
 - `SITE_URL` (선택): 기본 https://intimecorp.com

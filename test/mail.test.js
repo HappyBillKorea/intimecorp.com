@@ -100,6 +100,7 @@ test("개인정보 처리방침에 메일 전달과 메일 전달 서비스가 �
 
 test("FormSubmit은 서버 요청을 막으므로(403), 서버는 검사 후 브라우저가 보낼 내용(relay)을 돌려준다", async () => {
   delete process.env.RESEND_API_KEY;
+  process.env.DATA_DIR = require("fs").mkdtempSync(require("path").join(require("os").tmpdir(), "inq-"));
   const { createServer } = require("../server");
   const server = createServer();
   await new Promise((r) => server.listen(0, r));
@@ -114,6 +115,7 @@ test("FormSubmit은 서버 요청을 막으므로(403), 서버는 검사 후 브
     assert.equal(r.status, 200);
     const j = await r.json();
     assert.equal(j.ok, true);
+    assert.equal(j.saved, true);
     assert.equal(j.relay.url, "https://formsubmit.co/ajax/support%40intimecorp.com");
     assert.match(j.relay.body["내용"], /출연하고 싶습니다/);
     assert.equal(j.relay.body._replyto, "hong@example.com");

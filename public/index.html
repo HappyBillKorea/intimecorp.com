@@ -428,7 +428,7 @@
       .then(function (res) {
         // 메일 전달: 서버가 검사한 문의를 브라우저가 메일 전달 서비스(FormSubmit)로 보냅니다.
         if (!res.ok || !res.j.relay) return res;
-        return fetch(res.j.relay.url, {
+        var mail = fetch(res.j.relay.url, {
           method: "POST",
           headers: { "Content-Type": "application/json", "Accept": "application/json" },
           body: JSON.stringify(res.j.relay.body)
@@ -438,6 +438,12 @@
             if (String(j.success) === "true") return { ok: true, j: {} };
             return { ok: false, j: { error: "문의를 전달하지 못했어요. 잠시 뒤에 다시 시도해 주세요." } };
           });
+        // 서버에 이미 저장됐으면 메일 결과와 상관없이 접수 완료
+        if (res.j.saved) {
+          mail.catch(function () {});
+          return res;
+        }
+        return mail;
       })
       .then(function (res) {
         if (res.ok) {
