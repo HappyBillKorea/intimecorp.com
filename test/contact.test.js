@@ -236,7 +236,7 @@ test("여강해 TV 카드에 유튜브 영상이 들어가고, 자동재생 없�
   const path = require("path");
   const html = fs.readFileSync(path.join(__dirname, "..", "public", "index.html"), "utf8");
   const css = fs.readFileSync(path.join(__dirname, "..", "public", "style.css"), "utf8");
-  const m = html.match(/<iframe src="https:\/\/www\.youtube\.com\/embed\/fK7UkBGtFyE[^"]*"[^>]*>/);
+  const m = html.match(/<iframe src="https:\/\/www\.youtube\.com\/embed\/2TbMe369EQQ[^"]*"[^>]*>/);
   assert.ok(m, "영상 iframe");
   assert.doesNotMatch(m[0], /autoplay=1|allow="[^"]*autoplay/);
   assert.match(m[0], /allowfullscreen/);
