@@ -7,7 +7,6 @@
 - `public/privacy.html` 문의 양식용 개인정보 처리방침
 - `public/style.css` 디자인
 - `server.js` 화면을 보여 주고, 문의(`/api/contact`)를 support@intimecorp.com 메일로 전달하는 서버 (외부 패키지 없음)
-- 문의 내용은 서버에 저장하지 않습니다.
 
 ## 실행·확인
 ```
@@ -18,6 +17,7 @@ npm test
 ## Railway 배포 때 넣을 값 (Variables)
 - 설정 없이도 문의가 support@intimecorp.com으로 메일로 갑니다(FormSubmit, 가입 없음). 처음 한 번만 그 메일함에 온 FormSubmit 확인 메일에서 "Activate Form"을 눌러야 합니다.
 - 문의는 먼저 서버 저장 공간(Railway 볼륨 `/data/inquiries.jsonl`)에 저장되고, 1년이 지나면 자동으로 지워집니다. 메일이 실패해도 문의는 사라지지 않습니다.
+- 방문자 통계: 화면이 열릴 때 브라우저가 `/api/visit`로 알리면 하루 단위 숫자(방문자·화면 수·유입 경로)를 `/data/visits.json`에 쌓습니다. IP는 저장하지 않습니다. https://intimecorp.com/admin/stats 에서 봅니다(문의 보관함과 같은 비밀번호).
 - `ADMIN_PASSWORD`: 문의 보관함 https://intimecorp.com/admin 비밀번호 (아이디는 아무거나). 없으면 보관함이 열리지 않습니다.
 - `CONTACT_MAIL_TO` (선택): 받는 주소를 바꿀 때
 - `RESEND_API_KEY`, `MAIL_FROM` (선택): FormSubmit 대신 Resend로 보낼 때(도메인 인증 필요)

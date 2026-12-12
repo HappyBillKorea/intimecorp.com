@@ -458,5 +458,15 @@
   });
 })();
 </script>
+<script>
+// 방문자 통계(개인정보 없이 숫자만): 어느 화면을, 어디서 들어와 봤는지 홈페이지 서버에 알립니다.
+(function () {
+  try {
+    var d = JSON.stringify({ p: location.pathname, r: document.referrer, u: new URLSearchParams(location.search).get("utm_source") || "" });
+    if (navigator.sendBeacon) navigator.sendBeacon("/api/visit", d);
+    else fetch("/api/visit", { method: "POST", body: d, keepalive: true });
+  } catch (e) {}
+})();
+</script>
 </body>
 </html>

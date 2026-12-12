@@ -20,7 +20,7 @@
 </header>
 <main class="wrap doc">
   <h1>개인정보 처리방침</h1>
-  <p class="note">이 방침은 intimecorp.com 홈페이지의 문의 양식에 적용됩니다. 위드타임 앱과 바이브 코딩 클래스(aieo.kr)는 각 서비스의 처리방침을 따릅니다.</p>
+  <p class="note">이 방침은 intimecorp.com 홈페이지의 문의 양식과 방문 통계에 적용됩니다. 위드타임 앱과 바이브 코딩 클래스(aieo.kr)는 각 서비스의 처리방침을 따릅니다.</p>
 
   <h2>1. 받는 정보</h2>
   <p>이름, 답장 받을 연락처(이메일 또는 휴대폰 번호), 소속(선택), 문의 내용</p>
@@ -40,11 +40,24 @@
   <h2>6. 내 정보 열람·삭제 요청</h2>
   <p>보내신 문의의 확인이나 삭제를 원하시면 같은 문의 양식으로 요청해 주세요. 확인 후 바로 처리합니다.</p>
 
-  <h2>7. 담당자</h2>
+  <h2>7. 방문 통계</h2>
+  <p>홈페이지를 고치는 데 참고하려고, 어떤 화면이 몇 번 열렸는지와 어디서 들어왔는지(예: 네이버, 인스타그램)를 숫자로만 셉니다. 쿠키를 쓰지 않으며 IP 주소 등 개인을 알아볼 수 있는 정보는 저장하지 않습니다. 같은 날 두 번 세지 않기 위한 되돌릴 수 없는 익명 코드는 그날이 지나면 지우고, 날짜별 숫자만 1년 남짓 보관합니다.</p>
+
+  <h2>8. 담당자</h2>
   <p>인타임 개인정보 보호 담당자: 대표 여동호. 연락은 홈페이지 문의 양식으로 해 주세요.</p>
 
   <p class="note">시행일: 홈페이지 공개일</p>
 </main>
 <footer><div class="wrap"><p><strong>인타임</strong></p><p>대표 여동호 · 사업자등록번호 183-20-02617 · 통신판매업 신고 제2026-서울송파-3351호</p><p>주소 서울특별시 송파구 오금로11길 55, 2층 213-193호(방이동, 현대주상복합빌딩)</p></div></footer>
+<script>
+// 방문자 통계(개인정보 없이 숫자만): 어느 화면을, 어디서 들어와 봤는지 홈페이지 서버에 알립니다.
+(function () {
+  try {
+    var d = JSON.stringify({ p: location.pathname, r: document.referrer, u: new URLSearchParams(location.search).get("utm_source") || "" });
+    if (navigator.sendBeacon) navigator.sendBeacon("/api/visit", d);
+    else fetch("/api/visit", { method: "POST", body: d, keepalive: true });
+  } catch (e) {}
+})();
+</script>
 </body>
 </html>
