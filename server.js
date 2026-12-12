@@ -7,7 +7,8 @@ const path = require("path");
 const { validateContact, formatContactAlert, createRateLimiter } = require("./lib/contact");
 const { sendMail, mailConfigured, browserRelay, relayRequest } = require("./lib/mail");
 const { saveInquiry, deleteInquiry } = require("./lib/store");
-const { adminEnabled, checkAuth, renderAdmin } = require("./lib/admin");
+const { adminEnabled, checkAuth, renderAdmin, renderStats } = require("./lib/admin");
+const { recordVisit } = require("./lib/visits");
 
 // 문의 알림: support@intimecorp.com 메일로 보냅니다.
 const notifyAll = (text, data) => sendMail(text, data);
@@ -69,7 +70,7 @@ function readBody(req, limit = 20000) {
 // relay: 서버가 직접 보내지 않고, 검사를 통과한 문의를 방문자 브라우저가 FormSubmit으로 보내게 합니다.
 // (FormSubmit은 서버에서 보내는 요청을 막아서(403) 브라우저에서 보내야 합니다.)
 // save: 문의를 서버 저장 공간에 먼저 저장해 메일이 실패해도 사라지지 않게 합니다(기본 설정일 때).
-function createServer({ notify, canNotify = anyNotifier, limiter = createRateLimiter(), relay, save } = {}) {
+function createServer({ notify, canNotify = anyNotifier, limiter = createRateLimiter(), relay, save, visitLimiter = createRateLimiter({ max: 120, windowMs: 60 * 60 * 1000 }) } = {}) {
   const defaults = notify === undefined;
   const useRelay = relay !== undefined ? relay : defaults && browserRelay();
   if (save === undefined) save = defaults ? saveInquiry : null;
@@ -126,7 +127,30 @@ function createServer({ notify, canNotify = anyNotifier, limiter = createRateLim
       return send(res, 303, "", "text/plain; charset=utf-8", { ...noStore, Location: "/admin" });
     }
     if (req.method !== "GET") return send(res, 405, "Method Not Allowed");
+    if (url.pathname === "/admin/stats") return send(res, 200, renderStats(), TYPES[".html"], noStore);
     return send(res, 200, renderAdmin(), TYPES[".html"], noStore);
+  }
+
+  // 방문 통계 신호: 화면이 열릴 때 브라우저가 보냅니다. 실패해도 방문자에게는 아무 영향이 없습니다.
+  async function handleVisit(req, res) {
+    const noBody = { "Cache-Control": "no-store" };
+    try {
+      const body = JSON.parse((await readBody(req, 2000)) || "{}");
+      const ip = clientIp(req);
+      if (visitLimiter(ip)) {
+        recordVisit({
+          ip,
+          ua: String(req.headers["user-agent"] || ""),
+          path: body.p,
+          ref: body.r,
+          utm: body.u,
+          siteHost: req.headers.host,
+        });
+      }
+    } catch (e) {
+      if (e.status !== 413 && !(e instanceof SyntaxError)) console.error("방문 기록 실패:", e.message);
+    }
+    return send(res, 204, "", "text/plain; charset=utf-8", noBody);
   }
 
   function serveStatic(req, res, urlPath) {
@@ -168,7 +192,11 @@ function createServer({ notify, canNotify = anyNotifier, limiter = createRateLim
         if (req.method !== "POST") return sendJson(res, 405, { error: "Method Not Allowed" });
         return await handleContact(req, res);
       }
-      if (url.pathname === "/admin" || url.pathname === "/admin/delete") return await handleAdmin(req, res, url);
+      if (url.pathname === "/api/visit") {
+        if (req.method !== "POST") return send(res, 405, "Method Not Allowed");
+        return await handleVisit(req, res);
+      }
+      if (url.pathname === "/admin" || url.pathname === "/admin/delete" || url.pathname === "/admin/stats") return await handleAdmin(req, res, url);
       if (req.method !== "GET" && req.method !== "HEAD") return send(res, 405, "Method Not Allowed");
       return serveStatic(req, res, url.pathname);
     } catch (e) {
