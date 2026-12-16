@@ -106,6 +106,16 @@ test("위드타임 로고와 앱 화면이 열리고, withtime.kr로 연결된�
   });
 });
 
+test("위드타임 로고는 대표가 정한 새 로고(WithTime, 600x193)로 바뀌어 있다", () => {
+  const fs = require("fs");
+  const path = require("path");
+  const html = fs.readFileSync(path.join(__dirname, "..", "public", "index.html"), "utf8");
+  assert.ok(html.includes('src="/timemarket/withtime-logo.png?v=2" alt="위드타임 WithTime" width="180" height="58"'));
+  const png = fs.readFileSync(path.join(__dirname, "..", "public", "timemarket", "withtime-logo.png"));
+  assert.equal(png.readUInt32BE(16), 600);
+  assert.equal(png.readUInt32BE(20), 193);
+});
+
 test("팀 소개: CEO 여동호(Bill)와 AI 임원진 10명(CSO·CMO·작가는 Muse, 나머지는 Claude)이 있다", async () => {
   const fs = require("fs");
   const path = require("path");
