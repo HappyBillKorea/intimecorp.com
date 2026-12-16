@@ -106,14 +106,13 @@ test("위드타임 로고와 앱 화면이 열리고, withtime.kr로 연결된�
   });
 });
 
-test("팀 소개: CEO 여강해와 AI 임원진 10명(CSO·CMO는 Muse, 나머지는 Claude)이 있다", async () => {
+test("팀 소개: CEO 여동호(Bill)와 AI 임원진 10명(CSO·CMO는 Muse, 나머지는 Claude)이 있다", async () => {
   const fs = require("fs");
   const path = require("path");
   const html = fs.readFileSync(path.join(__dirname, "..", "public", "index.html"), "utf8");
   assert.match(html, /id="team"/);
-  assert.match(html, /<h3>여강해 <small>Bill<\/small><\/h3>/);
-  // 실명(여동호)은 바닥글 사업자 정보에만 나온다
-  assert.doesNotMatch(html.split("<footer>")[0], /여동호/);
+  // 사업자등록증 기준 실명을 먼저, 활동명은 괄호로
+  assert.match(html, /<h3>여동호 <small>\(Bill\)<\/small><\/h3>/);
   assert.equal((html.match(/class="ai"/g) || []).length, 10);
   for (const role of ["CTO", "CISO", "CPO", "CFO", "COO", "PD", "작가", "SNS"]) {
     assert.match(html, new RegExp(`<span class="ai-role">${role}</span><b>Claude</b>`));
@@ -193,7 +192,21 @@ test("바닥글에 개인사업자 정보가 있고 '주식회사' 표기는 없
     assert.match(foot, /서울특별시 송파구 오금로11길 55, 2층 213-193호/, f);
     assert.match(foot, /통신판매업 신고 제2026-서울송파-3351호/, f);
     assert.doesNotMatch(foot, /1982/, f);
+    assert.match(foot, /인타임 \(INTIME\)/, f);
+    assert.match(foot, /<a href="mailto:support@intimecorp\.com">support@intimecorp\.com<\/a>/, f);
   }
+});
+
+test("애플 조직 심사용: 회사명 INTIME, 대표 여동호, 문의 영역과 처리방침에 업무 이메일", () => {
+  const fs = require("fs");
+  const path = require("path");
+  const html = fs.readFileSync(path.join(__dirname, "..", "public", "index.html"), "utf8");
+  assert.match(html, /<dt>회사명<\/dt><dd>인타임 \(INTIME\)<\/dd>/);
+  assert.match(html, /<dt>대표<\/dt><dd>여동호<\/dd>/);
+  const contact = html.split('id="contact"')[1].split("</section>")[0];
+  assert.match(contact, /href="mailto:support@intimecorp\.com"/);
+  const privacy = fs.readFileSync(path.join(__dirname, "..", "public", "privacy.html"), "utf8");
+  assert.match(privacy, /개인정보 보호 담당자: 대표 여동호\. 연락처: <a href="mailto:support@intimecorp\.com">/);
 });
 
 test("여강해 TV 유튜브 채널로 연결된다", () => {

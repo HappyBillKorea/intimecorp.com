@@ -179,6 +179,10 @@ footer { background: var(--hero-bg); color: var(--hero-muted); padding: 56px 0 6
 .foot strong { color: var(--hero-ink); }
 .foot .links { display: flex; gap: 18px; flex-wrap: wrap; }
 .foot .links a { text-decoration: none; }
+.foot .biz a:hover { color: var(--hero-ink); }
+.contact-mail { margin: 0 0 28px; font-size: 16px; color: var(--muted); }
+.contact-mail a { color: var(--ink); font-weight: 600; }
+.card-info dd a { color: inherit; }
 .foot .links a:hover { color: var(--hero-ink); }
 
 /* ── 글 페이지(처리방침·404) ── */
