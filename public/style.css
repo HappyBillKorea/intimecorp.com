@@ -217,7 +217,7 @@ footer { background: var(--hero-bg); color: var(--hero-muted); padding: 56px 0 6
 
 /* ── 위드타임 카드: 실제 로고와 앱 화면 ── */
 .badge { text-decoration: none; }
-.tm-logo { display: inline-flex; background: #f4f1eb; border-radius: 14px; padding: 6px 10px; border: 1px solid var(--line); }
+.tm-logo { display: inline-flex; background: #24201c; border-radius: 14px; padding: 8px 12px; border: 1px solid var(--line); }
 .tm-logo img { display: block; height: 44px; width: auto; }
 .prod.tm { grid-template-columns: 1fr 1.25fr; }
 .screens { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; background: linear-gradient(160deg, #efe7dc, #e3d6c4); border-radius: 20px; padding: 24px 20px 14px; }
