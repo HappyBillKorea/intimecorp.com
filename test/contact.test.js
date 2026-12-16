@@ -294,7 +294,7 @@ test("바이브 코딩 카드에 실제 수업 현장 사진이 들어간다", (
   assert.match(card, /<figcaption>실제 수업 현장<\/figcaption>/);
   assert.ok(fs.existsSync(path.join(__dirname, "..", "public", "class", "class-live.webp")), "사진 파일");
   assert.match(css, /\.prod \.photo img \{[^}]*object-fit: cover/);
-  assert.match(html, /style\.css\?v=13/);
+  assert.match(html, /style\.css\?v=14/);
 });
 
 test("여강해 TV 카드: '조회수 보단 삶의 진수' 문장은 없고, 인생관·연애관·결혼관 묻고 답하기가 있다", () => {
