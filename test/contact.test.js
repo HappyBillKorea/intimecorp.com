@@ -180,7 +180,7 @@ test("IR 카드와 투자자 안내 창이 있고, 투자 문의·출시 알림 
   assert.match(html, /id="ir"/);
   assert.match(html, /id="irOpen"/);
   assert.match(html, /<dialog class="ai-dlg ir-dlg" id="irDlg"/);
-  for (const t of ["왜 지금", "왜 우리", "사업 3개", "2027년 1월 출시 예정"]) assert.ok(html.includes(t), t);
+  for (const t of ["왜 지금", "왜 우리", "사업 4개", "2027년 1월 출시 예정"]) assert.ok(html.includes(t), t);
   assert.match(html, /data-topic="ir"/);
   assert.match(html, /data-topic="waitlist"/);
   assert.match(html, /<option value="ir">/);
@@ -294,7 +294,7 @@ test("바이브 코딩 카드에 실제 수업 현장 사진이 들어간다", (
   assert.match(card, /<figcaption>실제 수업 현장<\/figcaption>/);
   assert.ok(fs.existsSync(path.join(__dirname, "..", "public", "class", "class-live.webp")), "사진 파일");
   assert.match(css, /\.prod \.photo img \{[^}]*object-fit: cover/);
-  assert.match(html, /style\.css\?v=14/);
+  assert.match(html, /style\.css\?v=15/);
 });
 
 test("여강해 TV 카드: '조회수 보단 삶의 진수' 문장은 없고, 인생관·연애관·결혼관 묻고 답하기가 있다", () => {
@@ -303,4 +303,19 @@ test("여강해 TV 카드: '조회수 보단 삶의 진수' 문장은 없고, �
   const html = fs.readFileSync(path.join(__dirname, "..", "public", "index.html"), "utf8");
   assert.doesNotMatch(html, /삶의 진수/);
   assert.match(html, /<li>묻고 답하기: 인생관, 연애관, 결혼관 등<\/li>/);
+});
+
+test("홈페이지 제작/유지보수 카드가 대표가 준 문구·가격 그대로 있고, 제작 문의를 받는다", () => {
+  const fs = require("fs");
+  const path = require("path");
+  const html = fs.readFileSync(path.join(__dirname, "..", "public", "index.html"), "utf8");
+  assert.match(html, /<article class="prod wide web">/);
+  for (const t of ["홈페이지 제작/유지보수", "개인사업자 홈페이지 제작 전문", "무료 시안 제작", "30만원", "제작비 10만원 + 호스팅 2년 · <span class=\"nw\">VAT 별도</span>", "홈페이지 수정은 별도 문의", "2026년 12월 시작"]) assert.ok(html.includes(t), t);
+  assert.match(html, /<b>4개<\/b><span>운영·준비 중인 서비스/);
+  assert.doesNotMatch(html, /사업 3개|세 가지 사업|<b>3개<\/b>/);
+  assert.match(html, /data-topic="web"/);
+  assert.match(html, /<option value="web">홈페이지 제작 문의<\/option>/);
+  const web = validateContact({ ...good, topic: "web", message: "카페 홈페이지 시안을 받고 싶습니다." });
+  assert.equal(web.ok, true);
+  assert.match(formatContactAlert(web.data), /홈페이지 제작 문의/);
 });

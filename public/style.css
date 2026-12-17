@@ -337,3 +337,13 @@ footer { background: var(--hero-bg); color: var(--hero-muted); padding: 56px 0 6
 .ir-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
 .btn.line { background: transparent; color: var(--ink); border-color: var(--line); }
 @media (max-width: 640px) { .ir-band { padding: 64px 0; } .ir-card { padding: 28px 22px; border-radius: 22px; } .ir-actions .btn { width: 100%; } }
+
+/* ── 홈페이지 제작/유지보수 카드: 가격 상자 ── */
+.prod.web .link { margin-top: 0; }
+.price { display: grid; gap: 6px; padding: 28px; border-radius: 20px; background: var(--brand-soft); border: 1px solid color-mix(in srgb, var(--brand) 20%, transparent); }
+.price-k { font-size: 14px; font-weight: 700; color: var(--brand); }
+.price-v { font-size: 44px; font-weight: 800; letter-spacing: -0.04em; line-height: 1.1; color: var(--ink); }
+.price-d { color: var(--ink-2); font-weight: 600; }
+.price-n { color: var(--muted); font-size: 14px; }
+@media (max-width: 960px) { .prod.web { grid-template-columns: 1fr; gap: 24px; } }
+.price .nw { white-space: nowrap; }
