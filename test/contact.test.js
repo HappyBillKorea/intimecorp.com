@@ -321,3 +321,12 @@ test("홈페이지 제작/유지보수 카드가 대표가 준 문구·가격 �
   assert.equal(web.ok, true);
   assert.match(formatContactAlert(web.data), /홈페이지 제작 문의/);
 });
+
+test("위드타임 카드 글은 지금 앱 내용(현직자의 시간을 거래)과 맞는다", () => {
+  const fs = require("fs");
+  const path = require("path");
+  const html = fs.readFileSync(path.join(__dirname, "..", "public", "index.html"), "utf8");
+  assert.ok(html.includes('<p class="tag">현직자와 구직자가 연결되는 곳</p>'));
+  assert.ok(html.includes("회사 정보는 현직자에게 직접 물어보세요."));
+  assert.ok(!html.includes("밥 한 끼, 커피 한 잔, 커리어 상담 1시간처럼"));
+});
