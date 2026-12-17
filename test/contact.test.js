@@ -294,7 +294,7 @@ test("바이브 코딩 카드에 실제 수업 현장 사진이 들어간다", (
   assert.match(card, /<figcaption>실제 수업 현장<\/figcaption>/);
   assert.ok(fs.existsSync(path.join(__dirname, "..", "public", "class", "class-live.webp")), "사진 파일");
   assert.match(css, /\.prod \.photo img \{[^}]*object-fit: cover/);
-  assert.match(html, /style\.css\?v=15/);
+  assert.match(html, /style\.css\?v=16/);
 });
 
 test("여강해 TV 카드: '조회수 보단 삶의 진수' 문장은 없고, 인생관·연애관·결혼관 묻고 답하기가 있다", () => {
@@ -310,7 +310,7 @@ test("홈페이지 제작/유지보수 카드가 대표가 준 문구·가격 �
   const path = require("path");
   const html = fs.readFileSync(path.join(__dirname, "..", "public", "index.html"), "utf8");
   assert.match(html, /<article class="prod wide web">/);
-  for (const t of ["홈페이지 제작/유지보수", "개인사업자 홈페이지 제작 전문", "무료 시안 제작", "30만원", "제작비 10만원 + 호스팅 2년 · <span class=\"nw\">VAT 별도</span>", "홈페이지 수정은 별도 문의", "2026년 12월 시작"]) assert.ok(html.includes(t), t);
+  for (const t of ["홈페이지 제작/유지보수", "개인사업자 홈페이지 제작 전문", "무료 시안 제작", "시안 수정·업그레이드 무료", "30만원", "VAT 별도 · 도메인 구입비 별도", "<dd>10만원</dd>", "<dd>20만원</dd>", "텍스트 수정, 이미지 추가·삭제", "기능 개발", "2026년 12월 시작"]) assert.ok(html.includes(t), t);
   assert.match(html, /<b>4개<\/b><span>운영·준비 중인 서비스/);
   assert.doesNotMatch(html, /사업 3개|세 가지 사업|<b>3개<\/b>/);
   assert.match(html, /data-topic="web"/);
