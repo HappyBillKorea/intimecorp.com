@@ -305,12 +305,13 @@ test("여강해 TV 카드: '조회수 보단 삶의 진수' 문장은 없고, �
   assert.match(html, /<li>묻고 답하기: 인생관, 연애관, 결혼관 등<\/li>/);
 });
 
-test("홈페이지 제작/유지보수 카드가 대표가 준 문구·가격 그대로 있고, 제작 문의를 받는다", () => {
+test("홈페이지 제작/유지보수 카드: 대표 문구는 그대로, 가격은 없고, 제작 문의를 받는다", () => {
   const fs = require("fs");
   const path = require("path");
   const html = fs.readFileSync(path.join(__dirname, "..", "public", "index.html"), "utf8");
   assert.match(html, /<article class="prod wide web">/);
-  for (const t of ["홈페이지 제작/유지보수", "개인사업자 홈페이지 제작 전문", "무료 시안 제작", "시안 수정·업그레이드 무료", "30만원", "VAT 별도 · 도메인 구입비 별도", "<dd>10만원</dd>", "<dd>20만원</dd>", "텍스트 수정, 이미지 추가·삭제", "기능 개발"]) assert.ok(html.includes(t), t);
+  for (const t of ["홈페이지 제작/유지보수", "개인사업자 홈페이지 제작 전문", "무료 시안 제작", "시안 수정·업그레이드", "텍스트 수정, 이미지 추가·삭제", "기능 개발"]) assert.ok(html.includes(t), t);
+  for (const t of ["30만원", "10만원", "20만원", "VAT 별도", "도메인 구입비", "class=\"price"]) assert.ok(!html.includes(t), "가격 표시 없음: " + t);
   const card = html.slice(html.indexOf('<article class="prod wide web">'), html.indexOf("</article>", html.indexOf('<article class="prod wide web">')));
   assert.ok(!card.includes("2026년 12월 시작"), "카드에 시작 시기 표시 없음");
   assert.match(html, /<b>4개<\/b><span>운영·준비 중인 서비스/);

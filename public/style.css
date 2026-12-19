@@ -349,13 +349,6 @@ footer { background: var(--hero-bg); color: var(--hero-muted); padding: 56px 0 6
 .web-steps span { font-size: 12px; font-weight: 800; letter-spacing: .04em; background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
 .web-steps b { font-size: 15px; line-height: 1.35; letter-spacing: -0.02em; }
 .web-steps small { font-size: 12px; font-weight: 700; color: var(--ok); }
-.web-care { margin: 0 0 26px; }
-.prod .web-care-k { font-size: 13px; font-weight: 700; color: var(--muted); margin: 0 0 8px; }
-.web-care ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; }
-.web-care li { display: flex; align-items: center; gap: 10px; font-size: 15px; color: var(--ink-2); }
-.web-care em { font-style: normal; font-size: 12px; font-weight: 800; padding: 3px 9px; border-radius: 999px; white-space: nowrap; }
-.web-care .free em { color: var(--ok); background: color-mix(in srgb, var(--ok) 12%, transparent); }
-.web-care .paid em { color: var(--ink-2); background: var(--bg-2); border: 1px solid var(--line); }
 .web-cta { margin-top: auto; align-self: flex-start; }
 .web-side { position: relative; display: flex; flex-direction: column; justify-content: center; gap: 0; }
 .web-mock { border-radius: 16px; overflow: hidden; border: 1px solid var(--line); background: var(--card); box-shadow: var(--shadow); margin: 0 28px -36px; transform: rotate(-2deg); }
@@ -369,18 +362,15 @@ footer { background: var(--hero-bg); color: var(--hero-muted); padding: 56px 0 6
 .wm-hero span + span { width: 35%; opacity: .6; }
 .wm-cols { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
 .wm-cols span { height: 34px; border-radius: 8px; background: var(--bg-2); border: 1px solid var(--line); }
-.price { position: relative; z-index: 1; padding: 26px 26px 20px; border-radius: 20px; background: var(--card); border: 1px solid transparent; background-image: linear-gradient(var(--card), var(--card)), var(--grad); background-origin: border-box; background-clip: padding-box, border-box; box-shadow: 0 20px 44px color-mix(in srgb, var(--brand) 18%, transparent); }
-.prod .price p { margin: 0; }
-.prod .price-k { font-size: 13px; font-weight: 700; color: var(--brand); }
-.prod .price-total { display: flex; align-items: baseline; gap: 10px; margin: 2px 0 14px; }
-.price-v { font-size: 46px; font-weight: 800; letter-spacing: -0.045em; line-height: 1.1; color: var(--ink); }
-.price-total .nw { font-size: 14px; font-weight: 700; color: var(--muted); }
-.price-lines { margin: 0; display: grid; gap: 0; border-top: 1px dashed var(--line); }
-.price-lines div { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 12px 0; border-bottom: 1px dashed var(--line); }
-.price-lines dt { font-weight: 700; color: var(--ink); display: grid; }
-.price-lines dt small { font-size: 13px; font-weight: 600; color: var(--muted); }
-.price-lines dd { margin: 0; font-weight: 800; color: var(--ink); white-space: nowrap; }
-.prod .price-n { margin-top: 12px; font-size: 13px; color: var(--muted); }
+.web-care { position: relative; z-index: 1; padding: 24px 26px 22px; border-radius: 20px; background: var(--card); border: 1px solid transparent; background-image: linear-gradient(var(--card), var(--card)), var(--grad); background-origin: border-box; background-clip: padding-box, border-box; box-shadow: 0 20px 44px color-mix(in srgb, var(--brand) 18%, transparent); }
+.prod .web-care p { margin: 0; }
+.prod .web-care-k { font-size: 13px; font-weight: 700; color: var(--brand); }
+.prod .web-care-h { margin: 4px 0 14px !important; font-size: 21px; font-weight: 800; letter-spacing: -0.03em; line-height: 1.35; color: var(--ink); }
+.web-care ul { list-style: none; padding: 0; margin: 0; display: grid; border-top: 1px dashed var(--line); }
+.web-care li { display: flex; align-items: center; gap: 10px; padding: 11px 0; border-bottom: 1px dashed var(--line); font-size: 15px; font-weight: 600; color: var(--ink); }
+.web-care em { font-style: normal; font-size: 12px; font-weight: 800; padding: 3px 9px; border-radius: 999px; white-space: nowrap; }
+.web-care .free em { color: var(--ok); background: color-mix(in srgb, var(--ok) 12%, transparent); }
+.web-care .paid em { color: var(--ink-2); background: var(--bg-2); border: 1px solid var(--line); }
 .nw { white-space: nowrap; }
 @media (max-width: 960px) { .prod.web { grid-template-columns: 1fr; gap: 28px; } .web-cta { order: 0; } }
 @media (max-width: 640px) {
@@ -388,6 +378,5 @@ footer { background: var(--hero-bg); color: var(--hero-muted); padding: 56px 0 6
   .web-steps li { grid-template-columns: auto 1fr auto; align-items: center; gap: 10px; padding: 12px 14px; }
   .web-steps li:not(:last-child)::after { content: "↓"; right: auto; left: 22px; top: auto; bottom: -13px; transform: none; }
   .web-mock { margin: 0 16px -32px; }
-  .price-v { font-size: 40px; }
   .web-cta { align-self: stretch; text-align: center; }
 }
