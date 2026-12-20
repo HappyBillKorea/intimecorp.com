@@ -116,15 +116,15 @@ test("위드타임 로고는 대표가 정한 새 로고(WithTime, 600x193)로 �
   assert.equal(png.readUInt32BE(20), 193);
 });
 
-test("팀 소개: CEO 여동호(Bill)와 AI 임원진 10명(CSO·CMO·작가는 Muse, 나머지는 Claude)이 있다", async () => {
+test("팀 소개: CEO 여동호(Bill)와 AI 임원진 11명(CSO·CMO·작가는 Muse, 나머지는 Claude)이 있다", async () => {
   const fs = require("fs");
   const path = require("path");
   const html = fs.readFileSync(path.join(__dirname, "..", "public", "index.html"), "utf8");
   assert.match(html, /id="team"/);
   // 사업자등록증 기준 실명을 먼저, 활동명은 괄호로
   assert.match(html, /<h3>여동호 <small>\(Bill\)<\/small><\/h3>/);
-  assert.equal((html.match(/class="ai"/g) || []).length, 10);
-  for (const role of ["CTO", "CISO", "CPO", "CFO", "COO", "PD", "SNS"]) {
+  assert.equal((html.match(/class="ai"/g) || []).length, 11);
+  for (const role of ["CTO", "CISO", "CPO", "CXO", "CFO", "COO", "PD", "SNS"]) {
     assert.match(html, new RegExp(`<span class="ai-role">${role}</span><b>Claude</b>`));
   }
   // CSO는 Meta의 Muse가 맡고, 로고도 Muse 로고를 쓴다
@@ -146,9 +146,9 @@ test("AI 임원 카드마다 역할과 비전 내용이 있고, 누르면 열 �
   const fs = require("fs");
   const path = require("path");
   const html = fs.readFileSync(path.join(__dirname, "..", "public", "index.html"), "utf8");
-  assert.equal((html.match(/class="ai-btn"/g) || []).length, 10);
-  assert.equal((html.match(/<template><p class="dlg-k">맡은 일<\/p>/g) || []).length, 10);
-  assert.equal((html.match(/앞으로의 비전/g) || []).length, 10);
+  assert.equal((html.match(/class="ai-btn"/g) || []).length, 11);
+  assert.equal((html.match(/<template><p class="dlg-k">맡은 일<\/p>/g) || []).length, 11);
+  assert.equal((html.match(/앞으로의 비전/g) || []).length, 11);
   assert.match(html, /<dialog class="ai-dlg" id="aiDlg"/);
 });
 
@@ -330,4 +330,12 @@ test("위드타임 카드 글은 지금 앱 내용(현직자의 시간을 거래
   assert.ok(html.includes('<p class="tag">현직자와 구직자가 연결되는 곳</p>'));
   assert.ok(html.includes("회사 정보는 현직자에게 직접 물어보세요."));
   assert.ok(!html.includes("밥 한 끼, 커피 한 잔, 커리어 상담 1시간처럼"));
+});
+
+test("AI 임원진에 CXO(최고 경험 책임자)가 있다", () => {
+  const fs = require("fs");
+  const path = require("path");
+  const html = fs.readFileSync(path.join(__dirname, "..", "public", "index.html"), "utf8");
+  assert.match(html, /<span class="ai-role">CXO<\/span><b>Claude<\/b><span class="ai-full">최고 경험 책임자<\/span>/);
+  assert.match(html, /AI 임원진 11명/);
 });
