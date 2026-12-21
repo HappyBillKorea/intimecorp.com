@@ -116,7 +116,7 @@ test("위드타임 로고는 대표가 정한 새 로고(WithTime, 600x193)로 �
   assert.equal(png.readUInt32BE(20), 193);
 });
 
-test("팀 소개: CEO 여동호(Bill)와 AI 임원진 10명(CSO·CMO·작가는 Muse, 나머지는 Claude)이 있다", async () => {
+test("팀 소개: CEO 여동호(Bill)와 AI 임원진 10명(CSO·CMO·작가·SNS는 Muse, 나머지는 Claude)이 있다", async () => {
   const fs = require("fs");
   const path = require("path");
   const html = fs.readFileSync(path.join(__dirname, "..", "public", "index.html"), "utf8");
@@ -124,7 +124,7 @@ test("팀 소개: CEO 여동호(Bill)와 AI 임원진 10명(CSO·CMO·작가는 
   // 사업자등록증 기준 실명을 먼저, 활동명은 괄호로
   assert.match(html, /<h3>여동호 <small>\(Bill\)<\/small><\/h3>/);
   assert.equal((html.match(/class="ai"/g) || []).length, 10);
-  for (const role of ["CTO", "CISO", "CPO", "CFO", "COO", "PD", "SNS"]) {
+  for (const role of ["CTO", "CISO", "CPO", "CFO", "COO", "PD"]) {
     assert.match(html, new RegExp(`<span class="ai-role">${role}</span><b>Claude</b>`));
   }
   // CSO는 Meta의 Muse가 맡고, 로고도 Muse 로고를 쓴다
@@ -133,6 +133,8 @@ test("팀 소개: CEO 여동호(Bill)와 AI 임원진 10명(CSO·CMO·작가는 
   assert.match(html, /<img src="\/team\/muse-avatar.svg"[^>]*><span class="ai-badge">📣<\/span><\/div><div><span class="ai-role">CMO<\/span><b>Muse<\/b>/);
   // 유튜브 작가도 Muse가 맡고, 같은 Muse 로고를 쓴다
   assert.match(html, /<img src="\/team\/muse-avatar.svg"[^>]*><span class="ai-badge">✍️<\/span><\/div><div><span class="ai-role">작가<\/span><b>Muse<\/b>/);
+  // SNS도 Muse가 맡고, 같은 Muse 로고를 쓴다
+  assert.match(html, /<img src="\/team\/muse-avatar.svg"[^>]*><span class="ai-badge">📱<\/span><\/div><div><span class="ai-role">SNS<\/span><b>Muse<\/b>/);
   // 임원 창은 누른 카드의 로고와 이름을 그대로 보여 준다
   assert.match(html, /getElementById\("aiDlgImg"\)\.src = li\.querySelector\("\.ai-av img"\)/);
   await withServer({}, async (base) => {
