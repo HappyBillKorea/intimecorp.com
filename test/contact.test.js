@@ -342,3 +342,10 @@ test("AI 임원진에서 CXO는 빠졌다(10명)", () => {
   assert.ok(!html.includes("CXO"));
   assert.match(html, /AI 임원진 10명/);
 });
+
+test("메일 서명에 쓰는 로고 그림이 그 자리에 있다(보낸 메일이 이 주소를 불러온다)", () => {
+  const fs = require("fs");
+  const path = require("path");
+  const png = fs.readFileSync(path.join(__dirname, "..", "public", "mail", "signature-logo.png"));
+  assert.equal(png.toString("latin1", 1, 4), "PNG");
+});

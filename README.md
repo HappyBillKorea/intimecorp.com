@@ -22,6 +22,7 @@ npm test
 - `CONTACT_MAIL_TO` (선택): 받는 주소를 바꿀 때
 - `RESEND_API_KEY`, `MAIL_FROM` (선택): FormSubmit 대신 Resend로 보낼 때(도메인 인증 필요)
 - `SITE_URL` (선택): 기본 https://intimecorp.com
+- `public/mail/signature-logo.png`: 대표 메일 서명에 쓰는 로고 그림입니다. 이미 보낸 메일도 이 주소에서 그림을 불러오니 지우거나 주소를 바꾸지 않습니다.
 
 ## 남은 일
 - 통신판매업 신고번호: 제2026-서울송파-3351호 (바닥글에 표시)
