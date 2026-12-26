@@ -296,7 +296,7 @@ test("바이브 코딩 카드에 실제 수업 현장 사진이 들어간다", (
   assert.match(card, /<figcaption>실제 수업 현장<\/figcaption>/);
   assert.ok(fs.existsSync(path.join(__dirname, "..", "public", "class", "class-live.webp")), "사진 파일");
   assert.match(css, /\.prod \.photo img \{[^}]*object-fit: cover/);
-  assert.match(html, /style\.css\?v=16/);
+  assert.match(html, /style\.css\?v=17/);
 });
 
 test("여강해 TV 카드: '조회수 보단 삶의 진수' 문장은 없고, 인생관·연애관·결혼관 묻고 답하기가 있다", () => {
@@ -348,4 +348,17 @@ test("메일 서명에 쓰는 로고 그림이 그 자리에 있다(보낸 메�
   const path = require("path");
   const png = fs.readFileSync(path.join(__dirname, "..", "public", "mail", "signature-logo.png"));
   assert.equal(png.toString("latin1", 1, 4), "PNG");
+});
+
+test("디자인 점검: 로드맵 칸 수가 단계 수와 같고, 위드타임 카드가 휴대폰에서 잘리지 않으며, AI 임원 수 표기가 맞는다", () => {
+  const fs = require("fs");
+  const path = require("path");
+  const html = fs.readFileSync(path.join(__dirname, "..", "public", "index.html"), "utf8");
+  const css = fs.readFileSync(path.join(__dirname, "..", "public", "style.css"), "utf8");
+  const steps = html.split('<ol class="roadmap">')[1].split("</ol>")[0].match(/<li/g).length;
+  assert.match(css, new RegExp(`\\.roadmap \\{[^}]*repeat\\(${steps}, 1fr\\)`));
+  assert.match(css, /\.prod\.wide > \* \{ min-width: 0; \}/);
+  assert.equal(html.match(/class="ai-btn"/g).length, 10);
+  assert.ok(html.includes("열 명의 AI 임원"));
+  assert.ok(!html.includes("열한 명"));
 });
