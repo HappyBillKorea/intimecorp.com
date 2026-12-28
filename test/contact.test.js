@@ -325,6 +325,20 @@ test("홈페이지 제작/유지보수 카드: 대표 문구는 그대로, 가�
   assert.match(formatContactAlert(web.data), /홈페이지 제작 문의/);
 });
 
+test("홈페이지 제작 카드: 제작 사례 2곳이 새 창 링크와 화면 그림으로 나온다", () => {
+  const fs = require("fs");
+  const path = require("path");
+  const pub = path.join(__dirname, "..", "public");
+  const html = fs.readFileSync(path.join(pub, "index.html"), "utf8");
+  for (const [name, url] of [["이철 행정사사무소", "https://cleeadminoffice.pro"], ["다함 행정사사무소", "https://www.dahahm.co.kr"]]) {
+    assert.ok(html.includes(`<b>${name}</b>`), name);
+    assert.ok(html.includes(`<a class="web-case" href="${url}" target="_blank" rel="noopener">`), url);
+  }
+  const shots = [...html.matchAll(/src="(\/web-cases\/[^"]+)"/g)].map((m) => m[1]);
+  assert.equal(shots.length, 2);
+  for (const s of shots) assert.ok(fs.existsSync(path.join(pub, s)), s);
+});
+
 test("위드타임 카드 글은 지금 앱 내용(현직자의 시간을 거래)과 맞는다", () => {
   const fs = require("fs");
   const path = require("path");
