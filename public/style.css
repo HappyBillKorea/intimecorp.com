@@ -402,7 +402,7 @@ footer { background: var(--hero-bg); color: var(--hero-muted); padding: 56px 0 6
 .nw { white-space: nowrap; }
 .web-cases { grid-column: 1 / -1; min-width: 0; padding-top: 28px; border-top: 1px solid var(--line); }
 .web-cases h4 { margin: 0 0 16px; font-size: 19px; font-weight: 800; letter-spacing: -0.03em; color: var(--ink); }
-.web-cases ul { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+.web-cases ul { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
 .web-case { display: block; height: 100%; border: 1px solid var(--line); border-radius: 16px; overflow: hidden; background: var(--card); color: var(--ink); text-decoration: none; transition: border-color .2s, box-shadow .2s; }
 .web-case:hover { border-color: var(--brand); box-shadow: var(--shadow); }
 .web-case:focus-visible { outline: 3px solid var(--brand); outline-offset: 3px; }
@@ -420,4 +420,4 @@ footer { background: var(--hero-bg); color: var(--hero-muted); padding: 56px 0 6
   .web-mock { margin: 0 16px -32px; }
   .web-cta { align-self: stretch; text-align: center; }
 }
-@media (max-width: 640px) { .web-cases ul { grid-template-columns: 1fr; gap: 16px; } }
+@media (max-width: 760px) { .web-cases ul { grid-template-columns: 1fr; gap: 16px; } }

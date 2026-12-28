@@ -296,7 +296,7 @@ test("바이브 코딩 카드에 실제 수업 현장 사진이 들어간다", (
   assert.match(card, /<figcaption>실제 수업 현장<\/figcaption>/);
   assert.ok(fs.existsSync(path.join(__dirname, "..", "public", "class", "class-live.webp")), "사진 파일");
   assert.match(css, /\.prod \.photo img \{[^}]*object-fit: cover/);
-  assert.match(html, /style\.css\?v=18/);
+  assert.match(html, /style\.css\?v=19/);
 });
 
 test("여강해 TV 카드: '조회수 보단 삶의 진수' 문장은 없고, 인생관·연애관·결혼관 묻고 답하기가 있다", () => {
@@ -325,17 +325,17 @@ test("홈페이지 제작/유지보수 카드: 대표 문구는 그대로, 가�
   assert.match(formatContactAlert(web.data), /홈페이지 제작 문의/);
 });
 
-test("홈페이지 제작 카드: 제작 사례 2곳이 새 창 링크와 화면 그림으로 나온다", () => {
+test("홈페이지 제작 카드: 제작 사례 3곳이 새 창 링크와 화면 그림으로 나온다", () => {
   const fs = require("fs");
   const path = require("path");
   const pub = path.join(__dirname, "..", "public");
   const html = fs.readFileSync(path.join(pub, "index.html"), "utf8");
-  for (const [name, url] of [["이철 행정사사무소", "https://cleeadminoffice.pro"], ["다함 행정사사무소", "https://www.dahahm.co.kr"]]) {
+  for (const [name, url] of [["이철 행정사사무소", "https://cleeadminoffice.pro"], ["다함 행정사사무소", "https://www.dahahm.co.kr"], ["법무사 김용섭 사무소", "https://kimys1281.com"]]) {
     assert.ok(html.includes(`<b>${name}</b>`), name);
     assert.ok(html.includes(`<a class="web-case" href="${url}" target="_blank" rel="noopener">`), url);
   }
   const shots = [...html.matchAll(/src="(\/web-cases\/[^"]+)"/g)].map((m) => m[1]);
-  assert.equal(shots.length, 2);
+  assert.equal(shots.length, 3);
   for (const s of shots) assert.ok(fs.existsSync(path.join(pub, s)), s);
 });
 
